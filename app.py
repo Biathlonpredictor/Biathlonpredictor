@@ -101,7 +101,7 @@ def get_upcoming_races():
                 start_time.replace("Z", "+00:00")
             )
 
-            if date > now: # <= now:
+            if date <= now:
                 continue
 
             upcoming.append({
