@@ -1,0 +1,6 @@
+
+streamlit>=1.40,<2
+biathlonresults==0.1
+pandas>=2.2,<3
+numpy>=1.26,<3
+xgboost>=2.1.4,<4
