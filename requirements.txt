@@ -1,6 +1,5 @@
-
 streamlit>=1.40,<2
-biathlonresults==0.1
+git+https://github.com/prtkv/biathlonresults.git
 pandas>=2.2,<3
 numpy>=1.26,<3
 xgboost>=2.1.4,<4
