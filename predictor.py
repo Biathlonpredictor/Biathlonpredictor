@@ -7,7 +7,6 @@ from datetime import datetime, timezone
 from xgboost import XGBRanker
 
 
-START_YEAR = 2019
 
 FEATURES = [
     "season",
@@ -36,7 +35,7 @@ def current_season_start():
     if now.month >= 7:
         return now.year
 
-    return now.year - 1
+    return now.year-7, now.year - 1
 
 
 def prepare_features(data):
@@ -66,11 +65,11 @@ def download_historical_data(progress=None):
 
     recent_data = []
 
-    end_year = current_season_start()
+    start_year, end_year = current_season_start()
     season_begin = end_year
     season_end = end_year + 1
 
-    seasons = list(range(end_year, START_YEAR - 1, -1))
+    seasons = list(range(end_year, start_year - 1, -1))
 
     for season_start in seasons:
 
