@@ -6,7 +6,7 @@ import pandas as pd
 
 from datetime import datetime, timezone
 
-from predictor import predict_race, current_season_start
+from predictor import predict_race
 
 
 # =====================================
@@ -68,7 +68,7 @@ if not check_password():
 def get_upcoming_races():
     """Retrieve upcoming races in the current World Cup season."""
 
-    _, year = current_season_start()
+    year = datetime.now(timezone.utc).year
 
     season_id = (
         f"{year % 100:02d}"
