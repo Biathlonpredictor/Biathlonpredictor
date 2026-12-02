@@ -68,7 +68,7 @@ if not check_password():
 def get_upcoming_races():
     """Retrieve upcoming races in the current World Cup season."""
 
-    year = current_season_start()
+    _, year = current_season_start()
 
     season_id = (
         f"{year % 100:02d}"
@@ -101,7 +101,7 @@ def get_upcoming_races():
                 start_time.replace("Z", "+00:00")
             )
 
-            if date <= now:
+            if date > now # <= now:
                 continue
 
             upcoming.append({
