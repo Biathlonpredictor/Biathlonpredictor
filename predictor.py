@@ -33,9 +33,9 @@ def current_season_start():
     now = datetime.now(timezone.utc)
 
     if now.month >= 7:
-        return now.year
+        return now.year-7, now.year
 
-    return (now.year-7, now.year - 1)
+    return now.year-8, now.year - 1
 
 
 def prepare_features(data):
