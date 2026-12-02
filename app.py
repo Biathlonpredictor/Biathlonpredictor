@@ -9,11 +9,48 @@ from datetime import datetime, timezone
 from predictor import predict_race, current_season_start
 
 
+# =====================================
+# AUTHENTICATION
+# =====================================
+
+def check_password():
+
+    def login_form():
+        with st.form("login_form"):
+            st.subheader("🔐 Biathlon Predictor Login")
+
+            password = st.text_input(
+                "Password",
+                type="password"
+            )
+
+            submitted = st.form_submit_button(
+                "Log in",
+                use_container_width=True
+            )
+
+            if submitted:
+                if password == st.secrets["APP_PASSWORD"]:
+                    st.session_state["authenticated"] = True
+                    st.rerun()
+                else:
+                    st.error("Incorrect password.")
+
+    if st.session_state.get("authenticated", False):
+        return True
+
+    login_form()
+    return False
+
+
 st.set_page_config(
     page_title="Biathlon Predictor",
     page_icon="🏆",
     layout="centered",
 )
+
+if not check_password():
+    st.stop()
 
 
 @st.cache_data(ttl=900)
@@ -77,6 +114,10 @@ st.caption(
     "Predict BMW IBU World Cup race results "
     "using a freshly trained XGBoost model."
 )
+
+if st.button("Log out"):
+    st.session_state["authenticated"] = False
+    st.rerun()
 
 st.divider()
 
