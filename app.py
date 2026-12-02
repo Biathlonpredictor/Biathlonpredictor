@@ -20,7 +20,7 @@ def check_password():
             st.subheader("🔐 Biathlon Predictor Login")
 
             password = st.text_input(
-                "Password",
+                "Passwort",
                 type="password"
             )
 
@@ -47,6 +47,17 @@ st.set_page_config(
     page_title="Biathlon Predictor",
     page_icon="🏆",
     layout="centered",
+)
+
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-color: #85B6ED;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
 )
 
 if not check_password():
@@ -111,9 +122,10 @@ def get_upcoming_races():
 st.title("🏆 Biathlon Predictor")
 
 st.caption(
-    "Predict BMW IBU World Cup race results "
-    "using a freshly trained XGBoost model."
+    "Zum Gewinnen des Tippspiels"
 )
+
+st.image("https://www.xc-ski.de/wp-content/uploads/2025/12/Preuss230325la11277-985x468.jpg", width=400)
 
 if st.button("Log out"):
     st.session_state["authenticated"] = False
