@@ -35,7 +35,7 @@ def current_season_start():
     if now.month >= 7:
         return now.year
 
-    return now.year-7, now.year - 1
+    return (now.year-7, now.year - 1)
 
 
 def prepare_features(data):
